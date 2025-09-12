@@ -1,6 +1,7 @@
 import morgan from 'morgan'
 import fs from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
 import * as rfs from 'rotating-file-stream'
 
 const FILTERED_KEYS = ['password']
@@ -23,22 +24,38 @@ const sanitizeSensitiveFields = (data) => {
   return data
 }
 
-const __dirname = path.dirname(new URL(import.meta.url).pathname)
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 const logDirectory = path.join(__dirname, '../../logs')
 if (!fs.existsSync(logDirectory)) {
-  fs.mkdirSync(logDirectory)
+  fs.mkdirSync(logDirectory, { recursive: true })
 }
 
-// Set up rotating log file stream (daily rotation with compression)
-const logStream = rfs.createStream('access-:date.log', {
-  interval: '1d', // Rotate every day
+// filename generator for rotating-file-stream
+const pad = (n) => (n < 10 ? '0' + n : '' + n)
+
+const filename = (time, index) => {
+  const d = time || new Date()
+  const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+
+  // for rotated files: add index + .gz
+  if (time) return `access-${date}-${index}.log.gz`
+
+  // current file (no .gz, stays open until next rotation)
+  return `access-${date}.log`
+}
+
+// rotating log file stream
+const logStream = rfs.createStream(filename, {
+  interval: '1d',     // rotate daily
   path: logDirectory,
-  compress: 'gzip', // Compress rotated logs to save space
-  maxFiles: 10 // Keep logs for 10 days
+  compress: 'gzip',   // compress old logs
+  maxFiles: 10        // keep logs for ~10 days
 })
 
 morgan.token('query', (req) => JSON.stringify(sanitizeSensitiveFields({ ...req.query })))
-morgan.token('body', (req) => JSON.stringify(sanitizeSensitiveFields({ ...req.body })))
+morgan.token('body', (req) =>JSON.stringify(sanitizeSensitiveFields({ ...req.body })))
 
 export const morganMiddleware =
-  process.env.NODE_ENV === 'production' ? morgan('combined', { stream: logStream }): morgan(':method :url :query :body')
+  process.env.NODE_ENV === 'production' ? morgan('combined', { stream: logStream }) : morgan(':method :url :query :body')
