@@ -9,10 +9,10 @@ const corsConfig = {
       console.log('Request origin:', origin)
     }
 
-    // Only allow if:
-    // 1. It's a non-browser request (curl/Postman) AND it's a non-OPTIONS request
+    // Allow if:
+    // 1. It's a non-browser request (curl/Postman)
     // 2. OR the origin is in our allowed list
-    if ((!origin && !this.methods.includes('OPTIONS')) || allowedOrigins.indexOf(origin) !== -1) {
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
       return callback(null, true)
     }
 
