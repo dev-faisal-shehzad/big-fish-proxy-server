@@ -1,6 +1,6 @@
 # Big Fish Proxy Server
 
-A robust proxy server built with Express.js for handling API requests with security, rate limiting, and CORS support.
+A robust proxy server built with Express.js & node.js for handling API requests with security, rate limiting, and CORS support.
 
 ## Requirements
 
