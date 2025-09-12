@@ -1,0 +1,15 @@
+# EditorConfig helps developers define and maintain consistent coding styles between different editors and IDEs
+# @see http://editorconfig.org
+root = true
+
+[*]
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+indent_style = spaces
+tab_width = 2
+print_width = 130
+
+[{*.{js,json,css,html,md,sh,scss,yml,coffee,ts,tsx,jsx}}]
+indent_size = 2
