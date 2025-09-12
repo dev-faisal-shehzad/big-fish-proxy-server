@@ -4,7 +4,6 @@ import { appConfig } from './app/app.js'
 dotenv.config({ path: './.env' })
 
 const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3000
-const HOST = process.env.APP_HOST || 'localhost'
 const SHUTDOWN_TIMEOUT_MS = Number(process.env.SHUTDOWN_TIMEOUT_MS || 10000)
 
 let server
@@ -13,7 +12,9 @@ const sockets = new Set()
 
 const startServer = async (port) => {
   try {
-    server = appConfig.listen(port, () => { console.log(`🚀 Server running at http://${process.env.APP_HOST || 'localhost'}:${port}`)})
+    server = appConfig.listen(port, () => {
+      console.log(`🚀 Server running at http://${process.env.APP_HOST || 'localhost'}:${port}`)
+    })
 
     // track sockets
     server.on('connection', (socket) => {
@@ -24,7 +25,9 @@ const startServer = async (port) => {
     server.on('error', (err) => {
       if (err.code === 'EADDRINUSE') {
         console.log(`\n⚠️  Port ${port} is in use, trying ${port + 1}...`)
-        try { server.removeAllListeners() } catch {}
+        try {
+          server.removeAllListeners()
+        } catch {}
         startServer(port + 1)
       } else {
         console.error('\n❌ Server error:', err)
@@ -38,7 +41,7 @@ const startServer = async (port) => {
 }
 
 // -------- Graceful shutdown --------
-async function shutdown (reason = 'SIGTERM') {
+async function shutdown(reason = 'SIGTERM') {
   if (isShuttingDown) return
   isShuttingDown = true
 
