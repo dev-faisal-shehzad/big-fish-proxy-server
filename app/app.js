@@ -20,7 +20,8 @@ appConfig.use(cors(corsConfig))
 appConfig.use(helmetConfig)
 
 // Serve static files from public directory
-appConfig.use(express.static('public', {
+const publicPath = process.env.NODE_ENV == "development" ? './public' : '.'
+appConfig.use(express.static(publicPath, {
   maxAge: '1y',
   etag: true
 }))

@@ -6,7 +6,8 @@ const router = express.Router()
 router.use('/api/v1', v1PublicRouter)
 
 router.get('/', (req, res) => {
-  res.sendFile('home.html', { root: './public' })
+  const root = process.env.NODE_ENV == "development" ? './public' : '.'
+  res.sendFile('home.html', { root })
 })
 
 router.get('/health', (req, res) => {
@@ -16,7 +17,8 @@ router.get('/health', (req, res) => {
 // Handle 404 errors for undefined routes
 router.use((req, res) => {
   if (req.accepts('html')) {
-    res.status(404).sendFile('404.html', { root: './public' })
+    const root = process.env.NODE_ENV == "development" ? './public' : '.'
+    res.status(404).sendFile('404.html', { root })
   } else if (req.accepts('json')) {
     res.status(404).json({
       success: false,
@@ -34,7 +36,8 @@ router.use((err, req, res, _next) => {
   console.error('Server Error:', err)
 
   if (req.accepts('html')) {
-    res.status(statusCode).sendFile('505.html', { root: './public' })
+    const root = process.env.VERCEL ? '.' : './public'
+    res.status(statusCode).sendFile('505.html', { root })
   } else if (req.accepts('json')) {
     res.status(statusCode).json({
       success: false,
