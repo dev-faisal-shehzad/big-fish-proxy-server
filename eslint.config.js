@@ -2,6 +2,7 @@ import eslintPluginPrettier from 'eslint-plugin-prettier'
 import eslintPluginSimpleImportSort from 'eslint-plugin-simple-import-sort'
 import eslintPluginImport from 'eslint-plugin-import'
 import eslintPluginSecurity from 'eslint-plugin-security'
+import globals from 'globals' 
 
 export default [
   {
@@ -31,6 +32,8 @@ export default [
       ecmaVersion: 'latest', // Use the latest ECMAScript version
       sourceType: 'module',
       globals: {
+        ...globals.node,
+        ...globals.es2021,
         process: 'readonly',
         console: 'readonly',
         global: 'readonly',

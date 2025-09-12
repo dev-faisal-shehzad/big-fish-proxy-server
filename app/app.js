@@ -1,0 +1,20 @@
+import express from 'express'
+import cors from 'cors'
+import cookieParser from 'cookie-parser'
+import { corsConfig, helmetConfig, ratelimiter, speedLimiter, morganMiddleware } from './configs/index.js'
+import router from './routes/index.js'
+
+const appConfig = express()
+
+appConfig.use(ratelimiter)
+appConfig.use(speedLimiter)
+appConfig.use(express.json({ limit: '16kb' }))
+appConfig.use(express.urlencoded({ extended: true, limit: '16kb' }))
+appConfig.use(cookieParser())
+appConfig.use(cors(corsConfig))
+appConfig.use(helmetConfig)
+appConfig.use(morganMiddleware)
+
+appConfig.use('/', router)
+
+export { appConfig }
