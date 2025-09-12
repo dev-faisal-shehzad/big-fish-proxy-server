@@ -18,8 +18,8 @@ export const leads = async (req, res) => {
     const response = await axios.get('https://atlas.propertyfinder.com/v1/leads', {
       params,
       headers: {
-        'Authorization': authHeader,
-        'Accept': 'application/json'
+        Authorization: authHeader,
+        Accept: 'application/json'
       }
     })
 
@@ -36,7 +36,7 @@ export const leads = async (req, res) => {
     })
   } catch (error) {
     console.error('Leads fetch error:', error.response?.data || error.message)
-    
+
     if (error.response?.status === 401) {
       res.status(401).json({ error: 'Invalid or expired token' })
     } else if (error.response?.status === 429) {

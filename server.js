@@ -14,7 +14,9 @@ const sockets = new Set()
 const startServer = async (port, retryCount = 0) => {
   try {
     if (retryCount >= MAX_PORT_RETRIES) {
-      console.error(`\n❌ Failed to find an available port after ${MAX_PORT_RETRIES} attempts (tried ports ${port - retryCount} through ${port})`)
+      console.error(
+        `\n❌ Failed to find an available port after ${MAX_PORT_RETRIES} attempts (tried ports ${port - retryCount} through ${port})`
+      )
       process.exit(1)
     }
 
