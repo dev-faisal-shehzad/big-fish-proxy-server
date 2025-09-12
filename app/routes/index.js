@@ -20,7 +20,7 @@ router.use((req, res, next) => {
 })
 
 // Error handling middleware
-router.use((err, req, res, next) => {
+router.use((err, req, res, _next) => {
   // Handle server errors (505)
   if (!err.status || err.status === 500) {
     err.status = 505

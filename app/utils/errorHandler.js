@@ -36,7 +36,7 @@ export const serveErrorPage = async (err, req, res) => {
         .type('txt')
         .send(err.message || 'An error occurred')
     }
-  } catch (error) {
+  } catch (_error) {
     // Fallback if error page cannot be read
     res.status(statusCode).send(`Error ${statusCode}: ${err.message || 'An error occurred'}`)
   }
