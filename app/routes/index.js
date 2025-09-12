@@ -2,9 +2,13 @@ import express from 'express'
 
 const router = express.Router()
 
-router.get('/', (req, res) => { res.send('Welcome to Big Fish Proxy Server')})
+router.get('/', (req, res) => {
+  res.send('Welcome to Big Fish Proxy Server')
+})
 
-router.get('/health', (req, res) => { res.json({ ok: true })})
+router.get('/health', (req, res) => {
+  res.json({ ok: true })
+})
 
 router.use((req, res) => {
   res.status(404)

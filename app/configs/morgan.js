@@ -48,14 +48,14 @@ const filename = (time, index) => {
 
 // rotating log file stream
 const logStream = rfs.createStream(filename, {
-  interval: '1d',     // rotate daily
+  interval: '1d', // rotate daily
   path: logDirectory,
-  compress: 'gzip',   // compress old logs
-  maxFiles: 10        // keep logs for ~10 days
+  compress: 'gzip', // compress old logs
+  maxFiles: 10 // keep logs for ~10 days
 })
 
 morgan.token('query', (req) => JSON.stringify(sanitizeSensitiveFields({ ...req.query })))
-morgan.token('body', (req) =>JSON.stringify(sanitizeSensitiveFields({ ...req.body })))
+morgan.token('body', (req) => JSON.stringify(sanitizeSensitiveFields({ ...req.body })))
 
 export const morganMiddleware =
   process.env.NODE_ENV === 'production' ? morgan('combined', { stream: logStream }) : morgan(':method :url :query :body')
