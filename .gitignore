@@ -43,3 +43,4 @@ coverage/
 .eslintcache
 .stylelintcache
 .prettier-cache
+.vercel
