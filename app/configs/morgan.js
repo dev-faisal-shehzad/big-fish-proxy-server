@@ -57,5 +57,4 @@ const logStream = rfs.createStream(filename, {
 morgan.token('query', (req) => JSON.stringify(sanitizeSensitiveFields({ ...req.query })))
 morgan.token('body', (req) => JSON.stringify(sanitizeSensitiveFields({ ...req.body })))
 
-export const morganMiddleware =
-  process.env.NODE_ENV === 'production' ? morgan('combined', { stream: logStream }) : morgan(':method :url :query :body')
+export const morganMiddleware = process.env.NODE_ENV === 'production' ? morgan('combined', { stream: logStream }) : morgan(':method :url :query :body')

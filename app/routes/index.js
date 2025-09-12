@@ -42,7 +42,10 @@ router.use((err, req, res, _next) => {
       status: statusCode
     })
   } else {
-    res.status(statusCode).type('txt').send(err.message || 'Server Error')
+    res
+      .status(statusCode)
+      .type('txt')
+      .send(err.message || 'Server Error')
   }
 })
 

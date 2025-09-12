@@ -3,6 +3,8 @@
   "semi": false,
   "bracketSpacing": true,
   "tabWidth": 2,
-  "printWidth": 130,
-  "trailingComma": "none"
+  "printWidth": 300,
+  "trailingComma": "none",
+  "bracketSameLine": true,
+  "arrowParens": "always"
 }
