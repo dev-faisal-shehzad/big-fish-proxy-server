@@ -1,5 +1,123 @@
 import axios from 'axios'
 
+/**
+ * @swagger
+ * /api/v1/leads:
+ *   get:
+ *     tags: [Leads]
+ *     summary: Get leads from Property Finder
+ *     description: |
+ *       Retrieves leads from Property Finder API with pagination and filtering options.
+ *       Requires authentication token obtained from the /api/v1/auth/token endpoint.
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *           minimum: 1
+ *         description: Page number for pagination
+ *       - in: query
+ *         name: channel
+ *         schema:
+ *           type: string
+ *           enum: [email, whatsapp]
+ *         description: Filter leads by channel
+ *       - in: query
+ *         name: createdAtFrom
+ *         schema:
+ *           type: string
+ *           format: date-time
+ *         description: Filter leads created from this date/time (ISO 8601 format)
+ *         example: "2025-09-12T00:00:00Z"
+ *     responses:
+ *       '200':
+ *         description: Successfully retrieved leads
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                         description: Unique lead identifier
+ *                       channel:
+ *                         type: string
+ *                         enum: [web, mobile, direct]
+ *                       createdAt:
+ *                         type: string
+ *                         format: date-time
+ *                 pagination:
+ *                   type: object
+ *                   properties:
+ *                     totalPages:
+ *                       type: integer
+ *                       description: Total number of pages
+ *                     total:
+ *                       type: integer
+ *                       description: Total number of leads
+ *                     page:
+ *                       type: integer
+ *                       description: Current page number
+ *                     nextPage:
+ *                       type: integer
+ *                       nullable: true
+ *                       description: Next page number (null if last page)
+ *             example:
+ *               data: [
+ *                 {
+ *                   id: "lead_123",
+ *                   channel: "web",
+ *                   createdAt: "2025-09-12T10:30:00Z"
+ *                 }
+ *               ]
+ *               pagination: {
+ *                 totalPages: 5,
+ *                 total: 48,
+ *                 page: 1,
+ *                 nextPage: 2
+ *               }
+ *       '401':
+ *         description: Unauthorized - Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *             example:
+ *               error: "Missing or invalid authorization token"
+ *       '429':
+ *         description: Rate limit exceeded
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *             example:
+ *               error: "Rate limit exceeded"
+ *       '500':
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *             example:
+ *               error: "Server error while fetching leads"
+ */
 export const leads = async (req, res) => {
   try {
     const { page = 1, channel, createdAtFrom } = req.query

@@ -1,7 +1,9 @@
+import 'dotenv/config'
 import express from 'express'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
 import { corsConfig, helmetConfig, ratelimiter, speedLimiter, morganMiddleware } from './configs/index.js'
+import { setupSwagger } from './configs/swagger.js'
 import router from './routes/index.js'
 
 const appConfig = express()
@@ -17,6 +19,9 @@ appConfig.use(morganMiddleware)
 
 // Serve static files from public directory
 appConfig.use(express.static('public'))
+
+// Setup Swagger UI
+setupSwagger(appConfig)
 
 appConfig.use('/', router)
 
