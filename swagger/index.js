@@ -8,12 +8,6 @@ export const swaggerOptions = {
       title: 'HappyTenant Proxy Server API',
       description: 'API documentation for the HappyTenant Proxy Server'
     },
-    servers: [
-      {
-        url: process.env.API_URL || 'http://localhost:3000',
-        description: 'API Server'
-      }
-    ],
     tags,
     components: {
       securitySchemes: {

@@ -5,7 +5,6 @@ import cookieParser from 'cookie-parser'
 import { corsConfig, helmetConfig, ratelimiter, speedLimiter } from './configs/index.js'
 import { setupSwagger } from './configs/swagger.js'
 import router from './routes/index.js'
-// import logger from './configs/logger.js'
 
 const appConfig = express()
 
@@ -19,10 +18,12 @@ appConfig.use(express.urlencoded({ extended: true, limit: '16kb' }))
 appConfig.use(cookieParser())
 appConfig.use(cors(corsConfig))
 appConfig.use(helmetConfig)
-// appConfig.use(morganMiddleware)
 
 // Serve static files from public directory
-appConfig.use(express.static('public'))
+appConfig.use(express.static('public', {
+  maxAge: '1y',
+  etag: true
+}))
 
 // Setup Swagger UI
 setupSwagger(appConfig)
