@@ -8,11 +8,11 @@ dotenv.config()
 export default function handler(req, res) {
   // Log original request details
   console.log(`[${new Date().toISOString()}] Original URL: ${req.url}`)
-  
+
   // Pass request to Express app
   return new Promise((resolve, reject) => {
     appConfig(req, res)
-    
+
     // Handle response completion
     res.on('finish', () => {
       console.log(`[${new Date().toISOString()}] Response sent: ${res.statusCode}`)
