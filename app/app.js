@@ -19,12 +19,13 @@ appConfig.use(cookieParser())
 appConfig.use(cors(corsConfig))
 appConfig.use(helmetConfig)
 
-// Serve static files from public directory
-const publicPath = process.env.NODE_ENV == "development" ? './public' : '.'
-appConfig.use(express.static(publicPath, {
-  maxAge: '1y',
-  etag: true
-}))
+// Serve static files only in development
+if (process.env.NODE_ENV === "development") {
+  appConfig.use(express.static('./public', {
+    maxAge: '1y',
+    etag: true
+  }))
+}
 
 // Setup Swagger UI
 setupSwagger(appConfig)

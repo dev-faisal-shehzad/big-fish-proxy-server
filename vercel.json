@@ -7,29 +7,39 @@
     },
     {
       "src": "public/**",
-      "use": "@vercel/static"
+      "use": "@vercel/static",
+      "config": {
+        "zeroConfig": true
+      }
     }
   ],
   "routes": [
     {
+      "src": "/",
+      "dest": "/public/home.html"
+    },
+    {
       "src": "/favicon.ico",
-      "dest": "/favicon.ico"
+      "dest": "/public/favicon.ico"
     },
     {
-      "src": "/home.html",
-      "dest": "/home.html"
+      "src": "/404",
+      "dest": "/public/404.html",
+      "status": 404
     },
     {
-      "src": "/404.html",
-      "dest": "/404.html"
+      "src": "/422",
+      "dest": "/public/422.html",
+      "status": 422
     },
     {
-      "src": "/422.html",
-      "dest": "/422.html"
+      "src": "/505",
+      "dest": "/public/505.html",
+      "status": 505
     },
     {
-      "src": "/505.html",
-      "dest": "/505.html"
+      "src": "/public/(.*)",
+      "dest": "/public/$1"
     },
     {
       "src": "/api/v1/(.*)",
@@ -42,6 +52,9 @@
     {
       "src": "/api-docs",
       "dest": "/api/index.js"
+    },
+    {
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",
