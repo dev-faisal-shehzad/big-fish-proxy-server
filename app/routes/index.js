@@ -1,5 +1,6 @@
 import express from 'express'
 import { v1PublicRouter } from './apiV1Routes.js'
+import { serveErrorPage, createError } from '../utils/errorHandler.js'
 
 const router = express.Router()
 
@@ -13,15 +14,20 @@ router.get('/health', (req, res) => {
   res.json({ ok: true })
 })
 
-router.use((req, res) => {
-  res.status(404)
-  if (req.accepts('html')) {
-    res.send('<h1>404 Not Found</h1>')
-  } else if (req.accepts('json')) {
-    res.json({ success: false, error: 'Not found' })
-  } else {
-    res.type('txt').send('Not found')
+// Handle 404 errors for undefined routes
+router.use((req, res, next) => {
+  next(createError(404, 'Not Found'))
+})
+
+// Error handling middleware
+router.use((err, req, res, next) => {
+  // Handle server errors (505)
+  if (!err.status || err.status === 500) {
+    err.status = 505
+    console.error('Server Error:', err)
   }
+
+  serveErrorPage(err, req, res)
 })
 
 export default router
