@@ -30,15 +30,28 @@ npm run dev
 
 The server will be available at `http://localhost:3000`
 
-## Features
+## Docker Setup
 
-- CORS support with configurable origins
-- Rate limiting
-- Request logging
-- Security headers with Helmet
-- Error handling middleware
-- API versioning
-- Request parameter validation
+1. Copy the example environment file:
+```bash
+cp docker.env.example docker.env
+```
+
+2. Start the server:
+```bash
+# Build and start
+docker-compose up --build
+
+# Start in detached mode
+docker-compose up -d
+
+# Stop the server
+docker-compose down
+```
+
+3. Access the server:
+- API: http://localhost:3000
+- Swagger Documentation: http://localhost:3000/api-docs
 
 ## Project Structure
 
