@@ -18,7 +18,7 @@ appConfig.use(express.urlencoded({ extended: true, limit: '16kb' }))
 appConfig.use(cookieParser())
 appConfig.use(cors(corsConfig))
 appConfig.use(helmetConfig)
-appConfig.use(morganMiddleware)
+// appConfig.use(morganMiddleware)
 
 // Serve static files from public directory
 appConfig.use(express.static('public'))
