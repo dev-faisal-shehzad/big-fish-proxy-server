@@ -20,6 +20,8 @@ export default [
       '.env.sample',
       '.env.docker',
       '.env',
+      'docker.env',
+      'docker.env.example',
       '.dockerignore',
       '.prettierignore',
       '.prettier',
