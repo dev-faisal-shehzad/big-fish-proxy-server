@@ -1,4 +1,4 @@
-export const auth_token = async (req, res) => {
+export const authToken = async (req, res) => {
   try {
     res.status(200).json({ message: 'Login successful' })
   } catch (error) {
