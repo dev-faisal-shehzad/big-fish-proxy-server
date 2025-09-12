@@ -2,10 +2,12 @@
 /node_modules
 ./dist
 /.github
+/.vercel
 docs/**
 logs/**
 tmp/**
 
+# Config files
 .env.docker
 .env.sample
 .dockerignore
@@ -15,15 +17,20 @@ tmp/**
 .eslintrc.json
 eslint.config.js
 .repl_history
+vercel.json
 
+# Documentation
 README.md
 package.json
 package-lock.json
 
+# Environment files
 *.env
 .env
 .env.*
-
-
 docker.env
 docker.env.example
+
+# Vercel files
+.vercel/**
+productionServer.js

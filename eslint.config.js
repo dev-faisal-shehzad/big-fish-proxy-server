@@ -13,6 +13,7 @@ export default [
       'docs/**',
       'logs/**',
       'tmp/**',
+      '.vercel/**',
       'package.json',
       'package-lock.json',
       '.vscode/**',
@@ -26,7 +27,8 @@ export default [
       '.prettierignore',
       '.prettier',
       '.eslintignore',
-      '.repl_history'
+      '.repl_history',
+      'vercel.json'
     ]
   },
   {

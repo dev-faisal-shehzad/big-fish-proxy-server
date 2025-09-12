@@ -8,6 +8,9 @@ import router from './routes/index.js'
 
 const appConfig = express()
 
+// Trust proxy - required for rate limiting behind Vercel
+appConfig.set('trust proxy', 1)
+
 appConfig.use(ratelimiter)
 appConfig.use(speedLimiter)
 appConfig.use(express.json({ limit: '16kb' }))
