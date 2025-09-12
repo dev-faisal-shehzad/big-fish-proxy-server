@@ -3,14 +3,34 @@
   "builds": [
     { 
       "src": "api/index.js", 
-      "use": "@vercel/node",
-      "config": {
-        "maxDuration": 10,
-        "includeFiles": ["public/**"]
-      }
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
+    {
+      "src": "/favicon.ico",
+      "dest": "/favicon.ico"
+    },
+    {
+      "src": "/home.html",
+      "dest": "/home.html"
+    },
+    {
+      "src": "/404.html",
+      "dest": "/404.html"
+    },
+    {
+      "src": "/422.html",
+      "dest": "/422.html"
+    },
+    {
+      "src": "/505.html",
+      "dest": "/505.html"
+    },
     {
       "src": "/api/v1/(.*)",
       "dest": "/api/index.js"
@@ -21,10 +41,6 @@
     },
     {
       "src": "/api-docs",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/(.*\\.(ico|png|jpg|webp|html|css|js))",
       "dest": "/api/index.js"
     },
     {
