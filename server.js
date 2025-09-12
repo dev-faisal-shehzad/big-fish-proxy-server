@@ -4,15 +4,24 @@ import { appConfig } from './app/app.js'
 dotenv.config({ path: './.env' })
 
 const DEFAULT_PORT = parseInt(process.env.PORT, 10) || 3000
+const MAX_PORT_RETRIES = parseInt(process.env.MAX_PORT_RETRIES, 10) || 10
 const SHUTDOWN_TIMEOUT_MS = Number(process.env.SHUTDOWN_TIMEOUT_MS || 10000)
 
 let server
 let isShuttingDown = false
 const sockets = new Set()
 
-const startServer = async (port) => {
+const startServer = async (port, retryCount = 0) => {
   try {
+    if (retryCount >= MAX_PORT_RETRIES) {
+      console.error(`\n❌ Failed to find an available port after ${MAX_PORT_RETRIES} attempts (tried ports ${port - retryCount} through ${port})`)
+      process.exit(1)
+    }
+
     server = appConfig.listen(port, () => {
+      if (retryCount > 0) {
+        console.log(`\n🔄 Port ${port - retryCount} was busy, successfully bound to port ${port}`)
+      }
       console.log(`🚀 Server running at http://${process.env.APP_HOST || 'localhost'}:${port}`)
     })
 
@@ -27,8 +36,9 @@ const startServer = async (port) => {
         console.log(`\n⚠️  Port ${port} is in use, trying ${port + 1}...`)
         try {
           server.removeAllListeners()
+          server.close()
         } catch {}
-        startServer(port + 1)
+        startServer(port + 1, retryCount + 1)
       } else {
         console.error('\n❌ Server error:', err)
         process.exit(1)
