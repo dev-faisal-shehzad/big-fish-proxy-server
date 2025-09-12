@@ -1,11 +1,28 @@
 {
   "name": "big-fish-proxy-server",
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "Proxy middle for big fish",
+  "main": "server.js",
+  "type": "module",
   "author": "Faisal Shehzad",
   "license": "ISC",
-  "description": "Proxy middle for big fish"
+  "keywords": [],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format_and_lint": "npm run format && npm run lint",
+    "dev": "nodemon --inspect server.js",
+    "start": "nodemon server.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "eslint-plugin-security": "^3.0.1",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "nodemon": "^3.1.4",
+    "prettier": "^3.4.2"
+  }
 }

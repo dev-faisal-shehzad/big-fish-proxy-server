@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # JavaScript dependency updates (for Node.js and npm)
+  - package-ecosystem: "npm" # for npm packages
+    directory: "/" # path to the directory containing package.json and package-lock.json
+    schedule:
+      interval: "weekly"  # Checking for updates weekly
+      day: "tuesday"  # Checks every Tuesday
+      time: "04:00"   # UTC time
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies" 
+      - "javascript"
+    milestone: 1
+
+  # Configuration for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"  # Monthly checks
+      day: "monday"  # Checks on the first Monday of every month
+      time: "04:00"   # UTC time
+    labels:
+      - "dependencies"
+      - "github-actions"
+    milestone: 1

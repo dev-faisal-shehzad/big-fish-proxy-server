@@ -1,0 +1,10 @@
+{
+    "search.exclude": 
+    {
+        "**/tmp/**": true,
+        "**/logs/**": true,
+        "**/node_modules/**": true,
+        "**/public/**": true,
+        "**/storage/**": true
+    }
+}

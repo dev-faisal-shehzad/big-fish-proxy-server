@@ -1,0 +1,14 @@
+{
+  "watch": ["app", "configs", "swagger", "app.js", "server.js"],
+  "ext": "js,json, html, css",
+  "ignore": [".vscode", "bin", "db", "docs", "logs", "node_modules", "public", "scripts", "spec", "tmp"],
+  "env": {
+    "NODE_ENV": "development",
+    "PORT": "3000"
+  },
+  "legacyWatch": true,
+  "delay": "2000",
+  "verbose": true,
+  "restartable": "rs",
+  "signal": "SIGTERM"
+}
