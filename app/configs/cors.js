@@ -1,4 +1,4 @@
-const allowedOrigins = ['http://localhost:3000', 'https://happytenant.dev', 'https://happytenant.tech']
+const allowedOrigins = ['http://localhost:3000', 'http://localhost:3001', 'https://happytenant.dev', 'https://happytenant.tech']
 const allowedMethods = ['GET', 'PUT', 'POST', 'DELETE', 'PATCH', 'OPTIONS']
 const allowedHeaders = ['Content-Type', 'Authorization']
 
