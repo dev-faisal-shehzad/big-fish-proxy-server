@@ -1,4 +1,4 @@
-import logger from './loggerConfig.js'
+import logger from './logger.js'
 
 if (process.env.SAVE_LOGS === 'true') {
   const formatArgs = (...args) =>
