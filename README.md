@@ -30,12 +30,6 @@ npm run dev
 
 The server will be available at `http://localhost:3000`
 
-## Environment Variables
-
-The project uses a `.env` file for configuration. A sample configuration file `.env.sample` is provided with the following variables:
-
-Copy `.env.sample` to `.env` and update the values according to your environment.
-
 ## Features
 
 - CORS support with configurable origins
@@ -45,10 +39,6 @@ Copy `.env.sample` to `.env` and update the values according to your environment
 - Error handling middleware
 - API versioning
 - Request parameter validation
-
-## API Documentation
-
-API documentation is available in the `/docs` directory.
 
 ## Project Structure
 
