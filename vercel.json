@@ -1,5 +1,9 @@
 {
   "version": 2,
+  "builds": [
+    { "src": "api/index.js", "use": "@vercel/node" },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
   "routes": [
     {
       "src": "/favicon.ico",
@@ -35,13 +39,7 @@
     },
     {
       "src": "/(.*)",
-      "continue": true,
-      "dest": "/api/$1"
+      "dest": "/api/index.js"
     }
-  ],
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 10
-    }
-  }
+  ]
 }
