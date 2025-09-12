@@ -1,6 +1,9 @@
 import express from 'express'
+import { v1PublicRouter } from './apiV1Routes.js'
 
 const router = express.Router()
+
+router.use('/api/v1', v1PublicRouter)
 
 router.get('/', (req, res) => {
   res.send('Welcome to Big Fish Proxy Server')
