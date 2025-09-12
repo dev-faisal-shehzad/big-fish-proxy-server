@@ -5,20 +5,12 @@
       "src": "api/index.js", 
       "use": "@vercel/node",
       "config": {
-        "maxDuration": 10
+        "maxDuration": 10,
+        "includeFiles": ["public/**"]
       }
-    },
-    { "src": "public/**/*", "use": "@vercel/static" }
+    }
   ],
   "routes": [
-    {
-      "src": "/favicon.ico",
-      "dest": "/public/favicon.ico"
-    },
-    {
-      "src": "/public/(.*)",
-      "dest": "/public/$1"
-    },
     {
       "src": "/api/v1/(.*)",
       "dest": "/api/index.js"
@@ -28,24 +20,16 @@
       "dest": "/api/index.js"
     },
     {
-      "src": "^/404$",
-      "dest": "/public/404.html"
+      "src": "/api-docs",
+      "dest": "/api/index.js"
     },
     {
-      "src": "^/422$",
-      "dest": "/public/422.html"
-    },
-    {
-      "src": "^/505$",
-      "dest": "/public/505.html"
-    },
-    {
-      "handle": "filesystem"
+      "src": "/(.*\\.(ico|png|jpg|webp|html|css|js))",
+      "dest": "/api/index.js"
     },
     {
       "src": "/(.*)",
-      "dest": "/api/index.js",
-      "check": true
+      "dest": "/api/index.js"
     }
   ]
 }
