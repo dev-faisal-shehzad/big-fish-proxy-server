@@ -1,13 +1,12 @@
 import express from 'express'
 import { v1PublicRouter } from './apiV1Routes.js'
-import { serveErrorPage, createError } from '../utils/errorHandler.js'
 
 const router = express.Router()
 
 router.use('/api/v1', v1PublicRouter)
 
 router.get('/', (req, res) => {
-  res.send('Welcome to Big Fish Proxy Server')
+  res.sendFile('home.html', { root: './public' })
 })
 
 router.get('/health', (req, res) => {
@@ -15,19 +14,36 @@ router.get('/health', (req, res) => {
 })
 
 // Handle 404 errors for undefined routes
-router.use((req, res, next) => {
-  next(createError(404, 'Not Found'))
+router.use((req, res) => {
+  if (req.accepts('html')) {
+    res.status(404).sendFile('404.html', { root: './public' })
+  } else if (req.accepts('json')) {
+    res.status(404).json({
+      success: false,
+      error: 'Not Found',
+      status: 404
+    })
+  } else {
+    res.status(404).type('txt').send('Not Found')
+  }
 })
 
 // Error handling middleware
 router.use((err, req, res, _next) => {
-  // Handle server errors (505)
-  if (!err.status || err.status === 500) {
-    err.status = 505
-    console.error('Server Error:', err)
-  }
+  const statusCode = err.status || err.statusCode || 505
+  console.error('Server Error:', err)
 
-  serveErrorPage(err, req, res)
+  if (req.accepts('html')) {
+    res.status(statusCode).sendFile('505.html', { root: './public' })
+  } else if (req.accepts('json')) {
+    res.status(statusCode).json({
+      success: false,
+      error: err.message || 'Server Error',
+      status: statusCode
+    })
+  } else {
+    res.status(statusCode).type('txt').send(err.message || 'Server Error')
+  }
 })
 
 export default router
