@@ -6,7 +6,7 @@ const router = express.Router()
 router.use('/api/v1', v1PublicRouter)
 
 router.get('/', (req, res) => {
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV === 'development') {
     res.sendFile('home.html', { root: './public' })
   } else {
     res.redirect('/public/home.html')
@@ -20,7 +20,7 @@ router.get('/health', (req, res) => {
 // Handle 404 errors for undefined routes
 router.use((req, res) => {
   if (req.accepts('html')) {
-    if (process.env.NODE_ENV === "development") {
+    if (process.env.NODE_ENV === 'development') {
       res.status(404).sendFile('404.html', { root: './public' })
     } else {
       res.redirect('/404')
@@ -42,7 +42,7 @@ router.use((err, req, res, _next) => {
   console.error('Server Error:', err)
 
   if (req.accepts('html')) {
-    if (process.env.NODE_ENV === "development") {
+    if (process.env.NODE_ENV === 'development') {
       res.status(statusCode).sendFile('505.html', { root: './public' })
     } else {
       res.redirect('/505')

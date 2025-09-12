@@ -19,5 +19,5 @@ export const swaggerOptions = {
       }
     }
   },
-  apis: ['./app/routes/*.js', './app/routes/**/*.js', './app/controllers/**/*.js']
+  apis: ['./app/routes/index.js', './app/routes/apiV1Routes.js', './app/controllers/api/v1/*.js']
 }

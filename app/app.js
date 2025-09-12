@@ -20,11 +20,13 @@ appConfig.use(cors(corsConfig))
 appConfig.use(helmetConfig)
 
 // Serve static files only in development
-if (process.env.NODE_ENV === "development") {
-  appConfig.use(express.static('./public', {
-    maxAge: '1y',
-    etag: true
-  }))
+if (process.env.NODE_ENV === 'development') {
+  appConfig.use(
+    express.static('./public', {
+      maxAge: '1y',
+      etag: true
+    })
+  )
 }
 
 // Setup Swagger UI
