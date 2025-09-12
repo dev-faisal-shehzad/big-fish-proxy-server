@@ -29,7 +29,7 @@ export default [
   },
   {
     languageOptions: {
-      ecmaVersion: 'latest', // Use the latest ECMAScript version
+      ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
         ...globals.node,
@@ -55,6 +55,11 @@ export default [
       'no-class-assign': 0,
       'no-prototype-builtins': 0,
       'no-undef': 'error',
+      'max-len': 'off',
+      'operator-linebreak': ['error', 'after'],
+      'implicit-arrow-linebreak': 'off',
+      'function-paren-newline': 'off',
+      'object-curly-newline': 'off',
       'simple-import-sort/exports': 'error',
       'import/first': 'error',
       'import/newline-after-import': 'error',

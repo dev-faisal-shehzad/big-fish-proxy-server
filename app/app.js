@@ -15,6 +15,9 @@ appConfig.use(cors(corsConfig))
 appConfig.use(helmetConfig)
 appConfig.use(morganMiddleware)
 
+// Serve static files from public directory
+appConfig.use(express.static('public'))
+
 appConfig.use('/', router)
 
 export { appConfig }
