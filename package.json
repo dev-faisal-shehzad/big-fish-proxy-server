@@ -22,7 +22,7 @@
     "vercel-build": "echo 'No build step needed'"
   },
   "devDependencies": {
-    "@vercel/node": "^5.3.22",
+    "@vercel/node": "^5.3.26",
     "eslint": "^9.17.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-prettier": "^5.2.1",
